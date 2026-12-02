@@ -2,6 +2,10 @@
 
 ## Big picture
 
+![Application architecture](diagrams/application-architecture.svg)
+
+The same layers in a larger enterprise setting, with source systems and an identity provider:
+
 ```mermaid
 flowchart LR
   subgraph Sources

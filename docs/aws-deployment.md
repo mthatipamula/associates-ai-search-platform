@@ -13,6 +13,8 @@ This page has two parts:
 
 ### What gets created
 
+![AWS deployment](diagrams/aws-deployment.svg)
+
 ```mermaid
 flowchart LR
   U[You<br/>allow-listed IP] -->|HTTP / HTTPS| ALB[Application Load Balancer<br/>public subnets]
