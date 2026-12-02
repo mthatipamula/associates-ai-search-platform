@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="560" viewBox="0 0 680 560" role="img"><title>Associates AI search platform on AWS</title><desc>An ALB in public subnets forwards to the FastAPI API on ECS Fargate in private subnets, which reaches Elasticsearch on ECS EC2 with an EBS volume through Cloud Map DNS. A seed task builds the index. A NAT gateway reaches ECR, Secrets Manager, CloudWatch Logs, Bedrock and S3. GitHub Actions deploys with an OIDC role.</desc>
+<style>
+svg{--bg:#ffffff;--line:#73726c;--dash:#b4b2a9;--txt:#2c2c2a;--sub:#5f5e5a;--box:#f1efe8;--boxs:#888780;--pf:#eeedfe;--ps:#534ab7;--pt:#3c3489;--pu:#534ab7;--tf:#e1f5ee;--ts:#0f6e56;--tt:#085041;--tu:#0f6e56}
+@media (prefers-color-scheme:dark){svg{--bg:#1f1e1d;--line:#9c9a92;--dash:#5f5e5a;--txt:#f1efe8;--sub:#b4b2a9;--box:#2c2c2a;--boxs:#888780;--pf:#3c3489;--ps:#afa9ec;--pt:#eeedfe;--pu:#cecbf6;--tf:#085041;--ts:#5dcaa5;--tt:#e1f5ee;--tu:#9fe1cb}}
+text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+.bg{fill:var(--bg)}
+.th{font-size:14px;font-weight:500;fill:var(--txt)}.ts{font-size:12px;fill:var(--sub)}
+.box{fill:var(--box);stroke:var(--boxs)}
+.p rect{fill:var(--pf);stroke:var(--ps)}.p .th{fill:var(--pt)}.p .ts{fill:var(--pu)}
+.g rect{fill:var(--tf);stroke:var(--ts)}.g .th{fill:var(--tt)}.g .ts{fill:var(--tu)}
+.arr{stroke:var(--line);stroke-width:1.5;fill:none}.head{stroke:var(--line)}
+.dash{fill:none;stroke:var(--dash);stroke-width:1}
+</style>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="head" d="M2 1L8 5L2 9" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<rect class="bg" x="0" y="0" width="680" height="560"/>
+<g><rect x="66" y="30" width="200" height="56" rx="8" stroke-width="0.75" class="box"/><text class="th" x="166" y="48" text-anchor="middle" dominant-baseline="central">Associates</text><text class="ts" x="166" y="68" text-anchor="middle" dominant-baseline="central">Browser, allowed IPs</text></g>
+<g><rect x="466" y="30" width="184" height="56" rx="8" stroke-width="0.75" class="box"/><text class="th" x="558" y="48" text-anchor="middle" dominant-baseline="central">GitHub Actions</text><text class="ts" x="558" y="68" text-anchor="middle" dominant-baseline="central">OIDC role, no keys</text></g>
+<rect x="30" y="110" width="420" height="430" rx="16" class="dash" stroke-dasharray="4 4"/>
+<text class="ts" x="434" y="132" text-anchor="end">VPC, 2 AZs</text>
+<rect x="50" y="146" width="380" height="84" rx="10" class="dash" stroke-dasharray="2 3"/>
+<text class="ts" x="414" y="164" text-anchor="end">Public subnets</text>
+<rect x="50" y="246" width="380" height="274" rx="10" class="dash" stroke-dasharray="2 3"/>
+<text class="ts" x="414" y="264" text-anchor="end">Private subnets</text>
+<line x1="166" y1="86" x2="166" y2="174" class="arr" marker-end="url(#arrow)"/>
+<g><rect x="66" y="176" width="200" height="44" rx="8" stroke-width="0.75" class="box"/><text class="th" x="166" y="198" text-anchor="middle" dominant-baseline="central">Load balancer (ALB)</text></g>
+<g><rect x="286" y="176" width="128" height="44" rx="8" stroke-width="0.75" class="box"/><text class="th" x="350" y="198" text-anchor="middle" dominant-baseline="central">NAT gateway</text></g>
+<line x1="166" y1="220" x2="166" y2="276" class="arr" marker-end="url(#arrow)"/>
+<line x1="350" y1="278" x2="350" y2="222" class="arr" marker-end="url(#arrow)"/>
+<g class="p"><rect x="66" y="278" width="348" height="56" rx="8" stroke-width="0.75"/><text class="th" x="240" y="296" text-anchor="middle" dominant-baseline="central">FastAPI API on ECS Fargate</text><text class="ts" x="240" y="316" text-anchor="middle" dominant-baseline="central">Autoscaling tasks, models baked in</text></g>
+<g class="p"><rect x="66" y="354" width="160" height="56" rx="8" stroke-width="0.75"/><text class="th" x="146" y="372" text-anchor="middle" dominant-baseline="central">Seed task</text><text class="ts" x="146" y="392" text-anchor="middle" dominant-baseline="central">One-off ingest run</text></g>
+<g class="g"><rect x="246" y="354" width="168" height="56" rx="8" stroke-width="0.75"/><text class="th" x="330" y="372" text-anchor="middle" dominant-baseline="central">Cloud Map DNS</text><text class="ts" x="330" y="392" text-anchor="middle" dominant-baseline="central">Finds Elasticsearch</text></g>
+<line x1="330" y1="334" x2="330" y2="352" class="arr" marker-end="url(#arrow)"/>
+<line x1="330" y1="410" x2="330" y2="434" class="arr" marker-end="url(#arrow)"/>
+<line x1="146" y1="410" x2="146" y2="434" class="arr" marker-end="url(#arrow)"/>
+<g class="g"><rect x="66" y="436" width="348" height="56" rx="8" stroke-width="0.75"/><text class="th" x="240" y="454" text-anchor="middle" dominant-baseline="central">Elasticsearch on ECS (EC2)</text><text class="ts" x="240" y="474" text-anchor="middle" dominant-baseline="central">t3.large, encrypted EBS data volume</text></g>
+<line x1="414" y1="198" x2="464" y2="198" class="arr" marker-end="url(#arrow)"/>
+<rect x="466" y="110" width="184" height="430" rx="16" class="dash" stroke-dasharray="4 4"/>
+<text class="ts" x="480" y="132" text-anchor="start">AWS managed</text>
+<line x1="626" y1="86" x2="626" y2="148" class="arr" marker-end="url(#arrow)"/>
+<g><rect x="480" y="150" width="156" height="56" rx="8" stroke-width="0.75" class="box"/><text class="th" x="558" y="168" text-anchor="middle" dominant-baseline="central">Amazon ECR</text><text class="ts" x="558" y="188" text-anchor="middle" dominant-baseline="central">API image</text></g>
+<g><rect x="480" y="226" width="156" height="56" rx="8" stroke-width="0.75" class="box"/><text class="th" x="558" y="244" text-anchor="middle" dominant-baseline="central">Secrets Manager</text><text class="ts" x="558" y="264" text-anchor="middle" dominant-baseline="central">Elastic password</text></g>
+<g><rect x="480" y="302" width="156" height="56" rx="8" stroke-width="0.75" class="box"/><text class="th" x="558" y="320" text-anchor="middle" dominant-baseline="central">CloudWatch Logs</text><text class="ts" x="558" y="340" text-anchor="middle" dominant-baseline="central">API and ES logs</text></g>
+<g><rect x="480" y="378" width="156" height="56" rx="8" stroke-width="0.75" class="box"/><text class="th" x="558" y="396" text-anchor="middle" dominant-baseline="central">Amazon Bedrock</text><text class="ts" x="558" y="416" text-anchor="middle" dominant-baseline="central">Claude (optional)</text></g>
+<g><rect x="480" y="454" width="156" height="56" rx="8" stroke-width="0.75" class="box"/><text class="th" x="558" y="472" text-anchor="middle" dominant-baseline="central">Amazon S3</text><text class="ts" x="558" y="492" text-anchor="middle" dominant-baseline="central">Terraform state</text></g>
+</svg>
